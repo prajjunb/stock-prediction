@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0f;
+  --color-foreground: #ffffff;
+  --color-card: #12121a;
+  --color-card-foreground: #ffffff;
+  --color-muted: #1a1a24;
+  --color-muted-foreground: #9ca3af;
+  --color-border: #2a2a3a;
+  --color-primary: #f5c518;
+  --color-primary-foreground: #0a0a0f;
+  --color-secondary: #1a1a24;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #f5c518;
+  --color-accent-foreground: #0a0a0f;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-chart-1: #f5c518;
+  --color-chart-2: #22c55e;
+  --color-chart-3: #ef4444;
+  --color-chart-4: #3b82f6;
+  --radius: 0.75rem;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+
+/* Custom animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(245, 197, 24, 0.2);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Chart tooltip styling */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.chart-tooltip {
+  background-color: var(--color-card) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius) !important;
+  padding: 12px !important;
+}
